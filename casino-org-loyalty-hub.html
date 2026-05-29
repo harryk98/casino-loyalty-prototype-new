@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Casino.org Rewards Club | Missions</title>
+<style>
+  :root {
+    --co-purple:       #4A06C3;
+    --co-purple-dark:  #350489;
+    --co-purple-light: #6B2BE0;
+    --co-purple-soft:  #8A57F0;
+    --co-orange:       #FF7A1A;
+    --co-orange-soft:  #FFA04D;
+    --co-orange-deep:  #E25A00;
+    --co-bg:           #0d0a18;
+    --co-surface:      #161029;
+    --co-surface-2:    #1f1838;
+    --co-surface-3:    #2a2147;
+    --co-border:       #322957;
+    --co-text:         #f5f2ff;
+    --co-text-dim:     #a39ec0;
+    --co-text-muted:   #6f6a8c;
+    --co-danger:       #ff5a6c;
+    --co-success:      #2ecc71;
+    --radius:          14px;
+    --radius-sm:       8px;
+    --shadow:          0 8px 32px rgba(0,0,0,0.45);
+    --shadow-glow:     0 0 24px rgba(255,122,26,0.28);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--co-bg);
+    color: var(--co-text);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; }
+
+  /* ============ SITE NAV ============ */
+  .site-nav { background: #0e1116; color: #f5f5f5; border-bottom: 1px solid #1a1f26; }
+  .site-nav-inner {
+    max-width: 1240px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; gap: 32px;
+  }
+  .co-logo { display: flex; align-items: center; flex-shrink: 0; }
+  .co-logo svg { display: block; height: 28px; width: auto; }
+  .site-nav-links {
+    display: flex; gap: 26px; font-size: 14px; font-weight: 500;
+    color: #c8ccd1; align-items: center;
+  }
+  .site-nav-links a { padding: 6px 2px; transition: color 0.15s; position: relative; }
+  .site-nav-links a:hover { color: #fff; }
+  .site-nav-links a.active { color: #fff; font-weight: 700; }
+  .site-nav-links a.active::after {
+    content: ""; position: absolute;
+    left: 0; right: 0; bottom: -16px; height: 3px;
+    background: var(--co-orange); border-radius: 2px;
+  }
+  .site-nav-spacer { flex: 1; }
+  .country-pill {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 999px; padding: 5px 12px;
+    font-size: 13px; font-weight: 600; color: #e6e8eb; cursor: pointer;
+  }
+  .country-pill:hover { background: rgba(255,255,255,0.1); }
+  .country-pill .flag {
+    width: 18px; height: 14px; border-radius: 2px; overflow: hidden;
+    display: inline-block; position: relative; flex-shrink: 0;
+    background: linear-gradient(to bottom, #b22234 0%, #b22234 50%, #fff 50%, #fff 100%);
+  }
+  .country-pill .flag::before {
+    content: ""; position: absolute; top: 0; left: 0;
+    width: 8px; height: 7px; background: #3c3b6e;
+  }
+  .country-pill .caret {
+    border: solid #c8ccd1; border-width: 0 1.5px 1.5px 0;
+    display: inline-block; padding: 2.5px; transform: rotate(45deg); margin-left: 2px;
+  }
+  .site-nav-user { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #e6e8eb; }
+  .avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--co-purple), var(--co-purple-light));
+    color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px;
+  }
+  @media (max-width: 880px) { .site-nav-links { display: none; } }
+
+  /* ============ HUB SHELL ============ */
+  .hub { max-width: 1240px; margin: 0 auto; padding: 32px 24px 64px; }
+  .hub-breadcrumb { color: var(--co-text-muted); font-size: 13px; margin-bottom: 16px; }
+  .hub-breadcrumb a { color: var(--co-text-dim); }
+  .hub-breadcrumb a:hover { color: var(--co-orange); }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative;
+    background:
+      radial-gradient(800px 320px at 90% 0%, rgba(255,122,26,0.22), transparent 60%),
+      radial-gradient(700px 320px at 0% 100%, rgba(74,6,195,0.55), transparent 65%),
+      linear-gradient(135deg, #1a0e3d 0%, #0d0a18 100%);
+    border: 1px solid var(--co-border); border-radius: 20px; padding: 32px;
+    overflow: hidden; box-shadow: var(--shadow);
+  }
+  .hero::before {
+    content: ""; position: absolute; top: -120px; right: -120px;
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, rgba(255,122,26,0.18), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; position: relative; }
+  @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } }
+  .hero-eyebrow {
+    text-transform: uppercase; font-size: 12px; letter-spacing: 2px;
+    color: var(--co-orange); font-weight: 700; margin-bottom: 10px;
+  }
+  .hero-title { font-size: 32px; font-weight: 800; margin: 0 0 6px; letter-spacing: -0.5px; }
+  .hero-sub { color: var(--co-text-dim); margin: 0 0 24px; }
+  .tier-row { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+  .tier-badge {
+    width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--co-orange), var(--co-orange-deep));
+    color: #2a1000; font-weight: 900; font-size: 22px;
+    box-shadow: var(--shadow-glow); border: 2px solid rgba(255,255,255,0.15);
+  }
+  .tier-info .tier-name { font-size: 20px; font-weight: 800; letter-spacing: -0.2px; }
+  .tier-info .tier-since { color: var(--co-text-muted); font-size: 13px; }
+  .progress-wrap { margin-top: 8px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--co-text-dim); margin-bottom: 8px; }
+  .progress-label b { color: var(--co-text); font-weight: 700; }
+  .progress { height: 10px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; position: relative; }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--co-orange), var(--co-orange-soft));
+    border-radius: 999px; transition: width 0.6s ease;
+    box-shadow: 0 0 12px rgba(255,122,26,0.5);
+  }
+  .points-panel {
+    background: rgba(255,255,255,0.04); border: 1px solid var(--co-border);
+    border-radius: var(--radius); padding: 22px; backdrop-filter: blur(8px);
+  }
+  .points-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+  .points-value { font-size: 48px; font-weight: 900; color: var(--co-orange); letter-spacing: -1.5px; line-height: 1; }
+  .points-unit { font-size: 14px; color: var(--co-text-dim); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+  .points-meta { color: var(--co-text-muted); font-size: 13px; margin-bottom: 16px; }
+  .points-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .points-mini-item {
+    background: rgba(0,0,0,0.25); border: 1px solid var(--co-border);
+    border-radius: var(--radius-sm); padding: 10px 12px;
+  }
+  .points-mini-label { font-size: 11px; color: var(--co-text-muted); text-transform: uppercase; letter-spacing: 1px; }
+  .points-mini-value { font-size: 18px; font-weight: 700; margin-top: 2px; }
+  .points-mini-value .delta { color: var(--co-success); font-size: 12px; margin-left: 6px; font-weight: 600; }
+
+  /* ============ MISSIONS SECTION ============ */
+  .missions-section { margin-top: 40px; }
+  .section-head { display: flex; align-items: end; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; }
+  .section-head h2 { font-size: 24px; font-weight: 800; margin: 0; letter-spacing: -0.3px; }
+  .section-head p { color: var(--co-text-dim); font-size: 14px; margin: 4px 0 0; }
+  .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0; }
+  .chip {
+    background: var(--co-surface-2); border: 1px solid var(--co-border);
+    color: var(--co-text-dim); padding: 6px 14px; font-size: 13px; font-weight: 600;
+    border-radius: 999px; transition: all 0.15s;
+  }
+  .chip:hover { color: var(--co-text); border-color: var(--co-text-muted); }
+  .chip.active { background: var(--co-purple); color: #fff; border-color: var(--co-purple-light); }
+
+  .missions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  @media (max-width: 880px) { .missions-grid { grid-template-columns: 1fr; } }
+  .mission { background: var(--co-surface); border: 1px solid var(--co-border); border-radius: var(--radius); padding: 20px; position: relative; overflow: hidden; }
+  .mission.featured { border-color: var(--co-orange); background: linear-gradient(135deg, var(--co-surface) 0%, rgba(255,122,26,0.07) 100%); }
+  .mission-head { display: flex; align-items: start; gap: 14px; margin-bottom: 14px; }
+  .mission-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: rgba(74,6,195,0.28);
+    display: grid; place-items: center; font-size: 24px; flex-shrink: 0;
+  }
+  .mission.featured .mission-icon { background: rgba(255,122,26,0.22); }
+  .mission-info { flex: 1; }
+  .mission-title { font-weight: 700; font-size: 16px; margin: 0 0 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .mission-pill {
+    font-size: 10px; padding: 2px 8px; border-radius: 999px;
+    background: var(--co-surface-3); color: var(--co-text-dim);
+    text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700;
+  }
+  .mission-pill.daily { background: rgba(74,6,195,0.4); color: var(--co-purple-soft); }
+  .mission-pill.weekly { background: rgba(255,122,26,0.22); color: var(--co-orange); }
+  .mission-pill.event { background: rgba(255,90,108,0.2); color: var(--co-danger); }
+  .mission-pill.partner { background: rgba(46,204,113,0.18); color: var(--co-success); }
+  .mission-desc { font-size: 13px; color: var(--co-text-dim); }
+  .mission-progress { margin: 14px 0 12px; }
+  .mission-progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--co-text-dim); margin-bottom: 6px; }
+  .mp-bar { height: 8px; background: rgba(255,255,255,0.06); border-radius: 999px; overflow: hidden; }
+  .mp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--co-purple-light), var(--co-purple));
+    transition: width 0.6s ease;
+  }
+  .mission.featured .mp-fill { background: linear-gradient(90deg, var(--co-orange-soft), var(--co-orange)); }
+  .mission-footer { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--co-border); padding-top: 14px; margin-top: 4px; gap: 10px; flex-wrap: wrap; }
+  .mission-reward { font-size: 13px; color: var(--co-text-dim); }
+  .mission-reward b { color: var(--co-orange); font-weight: 800; }
+  .mission-time { font-size: 12px; color: var(--co-text-muted); }
+  .mission-cta {
+    background: var(--co-orange); color: #2a1000;
+    padding: 6px 14px; border-radius: 6px;
+    font-weight: 700; font-size: 12px;
+    text-transform: uppercase; letter-spacing: 0.4px;
+    transition: filter 0.15s;
+  }
+  .mission-cta:hover { filter: brightness(1.1); }
+
+  /* ============ TOAST ============ */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--co-surface-2); border: 1px solid var(--co-orange);
+    border-radius: 12px; padding: 14px 20px;
+    color: var(--co-text); font-size: 14px; font-weight: 600;
+    box-shadow: var(--shadow);
+    transform: translateY(120px); opacity: 0;
+    transition: transform 0.35s ease, opacity 0.35s ease; z-index: 100;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast .icon { margin-right: 8px; color: var(--co-orange); }
+
+  .footer-note { text-align: center; margin-top: 48px; font-size: 12px; color: var(--co-text-muted); }
+  .footer-note span { color: var(--co-purple-soft); }
+  .rg-banner {
+    background: rgba(46,204,113,0.08); border: 1px solid rgba(46,204,113,0.2);
+    border-radius: var(--radius); padding: 14px 18px;
+    font-size: 13px; color: var(--co-text-dim);
+    margin-top: 32px; display: flex; align-items: center; gap: 12px;
+  }
+  .rg-banner .ic { font-size: 18px; }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="site-nav-inner">
+    <a href="#" class="co-logo" aria-label="Casino.org">
+      <svg xmlns="http://www.w3.org/2000/svg" width="140" height="32" fill="none" viewBox="0 0 140 32"><g clip-path="url(#a)"><path fill="#FF6C1A" d="M13.37 10.33c0-1.19.95-2.13 2.14-2.13A2.12 2.12 0 0 1 17 8.8c.42.41.62.95.62 1.48a2.1 2.1 0 0 1-2.1 2.09 2.12 2.12 0 0 1-1.48-.62 1.76 1.76 0 0 1-.66-1.43Zm5.35 5.33a2.1 2.1 0 0 1 2.14-2.13c1.15 0 2.1.94 2.1 2.09 0 .57-.2 1.1-.62 1.47a2.1 2.1 0 0 1-2.96 0 1.77 1.77 0 0 1-.66-1.43Zm-8.35-2.34a2.12 2.12 0 0 0-2.14 2.13 2.1 2.1 0 0 0 2.1 2.1 2.12 2.12 0 0 0 2.1-2.1c0-.57-.25-1.1-.62-1.47-.37-.45-.9-.66-1.44-.66Zm5.35 5.33a2.1 2.1 0 0 0-2.14 2.13 2.1 2.1 0 0 0 3.58 1.48 2.07 2.07 0 0 0 0-2.95 1.9 1.9 0 0 0-1.44-.66Z"/><path fill="#FF6C1A" d="M15.6 0c-1 0-1.9.37-2.6 1.07L1.07 12.95A3.59 3.59 0 0 0 0 15.54c0 .98.37 1.88 1.07 2.58l4.81 4.8 2.3-2.3-5.13-5.08.78-.74L15.6 3.07l14.73 14.68.08.08.08-.08a3.59 3.59 0 0 0-.33-4.75L18.23 1.06A3.78 3.78 0 0 0 15.6 0Z"/><path fill="#fff" d="m10.5 22.95-2.31 2.3 4.85 4.84a3.73 3.73 0 0 0 2.55 1.02c1 0 1.9-.37 2.6-1.07l9.91-9.87-2.3-2.3-10.2 10.17-5.1-5.09ZM74.96 6.97c-.91 0-1.58.7-1.58 1.62 0 .92.71 1.66 1.59 1.66.91 0 1.53-.7 1.53-1.66s-.62-1.62-1.54-1.62Zm21.86 4.68c-3.2 0-5.29 1.97-5.29 4.94v2.84c0 3.02 2.04 4.85 5.29 4.85s5.29-1.88 5.29-4.85V16.6c-.05-2.97-2.08-4.94-5.29-4.94Zm2.66 7.83c0 1.61-.95 2.49-2.66 2.49-1.75 0-2.66-.88-2.66-2.5v-2.84c0-1.7.91-2.57 2.66-2.57s2.66.87 2.66 2.57v2.84Zm6.3 1.22c-.97 0-1.63.7-1.63 1.75 0 1 .66 1.7 1.62 1.7.96 0 1.67-.7 1.67-1.7s-.71-1.75-1.67-1.75Zm8.73-9.05c-3.2 0-5.28 1.97-5.28 4.94v2.84c0 3.02 2.04 4.85 5.28 4.85s5.29-1.88 5.29-4.85V16.6c-.04-3.02-2.12-4.94-5.29-4.94Zm2.67 7.83c0 1.61-.96 2.49-2.67 2.49-1.75 0-2.66-.88-2.66-2.5v-2.84c0-1.7.91-2.57 2.66-2.57s2.67.87 2.67 2.57v2.84ZM140 12.66c-1.42-.62-3.25-1-4.83-1-2 0-5.33.65-5.33 5.15v1.88c0 2.4 1.3 4.98 5 4.98a5.7 5.7 0 0 0 2.83-.7h.04v.05c0 .48-.17 2.05-1.33 2.8-1.08.74-2.63.6-4.62-.4l-1.09 2.14c1.67 1.18 4.63 1.66 6.75.53a5.04 5.04 0 0 0 2.41-3.54v-.05c.13-.52.17-1.13.17-1.79V12.66Zm-2.54 8.04c-.46.4-1.42.65-2.41.65-1.75 0-2.67-.91-2.67-2.66V16.8c0-1.92.88-2.76 2.8-2.76.7 0 1.7.1 2.2.27h.04v6.38h.04Zm-9-6.64v-2.32c-1.7-.3-4.61 0-6.57 1.05v11.23h2.58v-9.48c1.08-.44 3.25-.57 4-.48Zm-41.83 9.92h2.58v-6.95c0-3.54-1.87-5.42-5.37-5.42-1.58 0-3.41.4-4.87 1v11.37h2.58v-9.7h.04a8 8 0 0 1 2.25-.27c2.37 0 2.8 1.84 2.8 3.06v6.9ZM76.23 11.9h-2.59v12.07h2.58V11.9Zm-4.59 8.57c0-2.58-2-3.19-4.03-3.63-1.42-.3-2.5-.52-2.5-1.61 0-.88.79-1.4 2.08-1.4.87 0 1.96.3 2.87.83l1-2.01a7.73 7.73 0 0 0-3.75-1.05c-2.12 0-4.58.96-4.58 3.67 0 3.06 3.3 3.67 4.38 3.85 1.08.21 2.12.48 2.12 1.48 0 .92-.83 1.45-2.12 1.45a6.05 6.05 0 0 1-3.42-1.23l-1 2.06a7.26 7.26 0 0 0 4.38 1.48c2.83-.04 4.58-1.53 4.58-3.89Zm-11.48-6.56a3.83 3.83 0 0 0-1.46-1.61c-2.3-1.4-5.66-.62-6.87.04l.67 2.1c.08-.05.2-.09.29-.13.16-.05.33-.13.5-.18.2-.04.45-.13.66-.17l.75-.13c.25-.05.54-.05.8-.05s.53.05.78.09c.17.04.34.09.5.17.17.05.3.14.42.22a1.3 1.3 0 0 1 .33.35c.13.13.21.27.3.4a2.88 2.88 0 0 1 .28 1.4v.21h-.08c-.7-.08-1.5-.17-2.25-.17-3.12 0-4.9 1.4-4.9 3.85 0 1.48.66 4.02 4.99 4.02 1.08 0 2.74-.13 4.66-.88.04 0 .08-.04.08-.04v-6.95c0-.48-.04-.92-.12-1.36a4.81 4.81 0 0 0-.38-1.09c.04-.04.04-.04.04-.09Zm-2 7.78h-.04c-.59.18-1.5.31-2.21.31-1.58 0-2.5-.61-2.5-1.7 0-1.14.8-1.7 2.46-1.7.7 0 1.62.08 2.2.21h.09v2.88ZM40.13 9.2a6 6 0 0 0-1.91 4.68v4.24a6 6 0 0 0 1.91 4.68 6.84 6.84 0 0 0 4.45 1.53c1.63 0 3.21-.44 4.54-1.36L48 20.66c-.25.13-2.67 1.48-4.75.87-1.5-.44-2.33-1.66-2.33-3.41v-4.2c0-1.74.83-2.97 2.33-3.4 2.08-.62 4.46.65 4.75.87l1.08-2.36a7.86 7.86 0 0 0-4.5-1.31c-1.74 0-3.32.52-4.45 1.48Z"/></g><defs><clipPath id="a"><path fill="#fff" d="M0 0h140v31.11H0z"/></clipPath></defs></svg>
+    </a>
+    <nav class="site-nav-links">
+      <a href="#">Reviews</a>
+      <a href="#">Free games</a>
+      <a href="#">Bonuses</a>
+      <a href="#">News</a>
+      <a href="#" class="active">Rewards</a>
+      <a href="#">About us</a>
+    </nav>
+    <div class="site-nav-spacer"></div>
+    <div class="country-pill" title="US States">
+      <span class="flag" aria-hidden="true"></span>
+      <span>US</span>
+      <span class="caret"></span>
+    </div>
+    <div class="site-nav-user">
+      <div class="avatar">HK</div>
+      <span>Harry K.</span>
+    </div>
+  </div>
+</header>
+
+<main class="hub">
+  <div class="hub-breadcrumb">
+    <a href="#">Home</a> &rsaquo; <a href="#">My Account</a> &rsaquo; <span style="color: var(--co-text);">Rewards Club</span>
+  </div>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">Casino.org Rewards Club</div>
+        <h1 class="hero-title">Welcome back, Harry</h1>
+        <p class="hero-sub">Earn points on every spin and review. Unlock free games, bonus cash, and exclusive perks.</p>
+        <div class="tier-row">
+          <div class="tier-badge" id="tier-badge">G</div>
+          <div class="tier-info">
+            <div class="tier-name" id="tier-name">Gold Member</div>
+            <div class="tier-since">Member since March 2024</div>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>Progress to <b id="next-tier">Platinum</b></span>
+            <span><b id="progress-current">2,480</b> / <span id="progress-target">5,000</span> XP</span>
+          </div>
+          <div class="progress">
+            <div class="progress-fill" id="progress-fill" style="width: 49.6%"></div>
+          </div>
+          <div style="font-size: 12px; color: var(--co-text-muted); margin-top: 8px;">
+            <span id="xp-needed">2,520</span> XP needed &middot; Unlocks 5x daily bonus, priority withdrawals
+          </div>
+        </div>
+      </div>
+      <div class="points-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <span style="font-size: 13px; color: var(--co-text-dim); text-transform: uppercase; letter-spacing: 1px; font-weight: 700;">Available Points</span>
+          <span style="font-size: 11px; color: var(--co-text-muted);">Updated just now</span>
+        </div>
+        <div class="points-row">
+          <div class="points-value" id="points-balance">12,840</div>
+          <div class="points-unit">pts</div>
+        </div>
+        <div class="points-meta">&asymp; $128.40 in reward value</div>
+        <div class="points-mini">
+          <div class="points-mini-item">
+            <div class="points-mini-label">Earned this month</div>
+            <div class="points-mini-value">+1,920 <span class="delta">&uarr; 18%</span></div>
+          </div>
+          <div class="points-mini-item">
+            <div class="points-mini-label">Lifetime earned</div>
+            <div class="points-mini-value">47,120</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="missions-section">
+    <div class="section-head">
+      <div>
+        <h2>Active missions &amp; challenges</h2>
+        <p>Complete missions to earn points, unlock badges, and climb the tier ladder.</p>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <button class="chip active" data-mfilter="all">All <span id="mission-count-all"></span></button>
+      <button class="chip" data-mfilter="daily">Daily</button>
+      <button class="chip" data-mfilter="weekly">Weekly</button>
+      <button class="chip" data-mfilter="event">Limited</button>
+    </div>
+
+    <div class="missions-grid" id="missions-grid"></div>
+  </section>
+
+  <div class="rg-banner">
+    <span class="ic">&#128737;</span>
+    <span>Casino.org promotes responsible gambling. Set deposit limits and take breaks &mdash; your wellbeing comes first.</span>
+  </div>
+
+  <p class="footer-note">
+    Powered by <span>Optimove Loyalty</span> &middot; Prototype for casino.org &middot; All point balances &amp; rewards are mock data
+  </p>
+</main>
+
+<div class="toast" id="toast"><span class="icon">&starf;</span><span id="toast-msg">Mission updated</span></div>
+
+<script>
+const OptimoveLoyaltyAPI = {
+  async getCustomer(customerId) {
+    return {
+      customerId,
+      displayName: "Harry K.",
+      tier: { id: "gold", name: "Gold", icon: "G", index: 2 },
+      nextTier: { id: "platinum", name: "Platinum", icon: "P" },
+      memberSince: "2024-03-15",
+      points: { balance: 12840, lifetime: 47120, monthEarned: 1920 },
+      xp: { current: 2480, target: 5000 }
+    };
+  },
+  async getMissions(customerId) {
+    return [
+      { id: "m2", type: "daily", icon: "🎯",
+        title: "Daily Spinner",
+        desc: "Play any free game today to earn bonus points.",
+        progress: 1, target: 1, completed: true,
+        reward: 250, expiresIn: "Resets in 9h 12m" },
+      { id: "m3", type: "weekly", icon: "📝",
+        title: "Review Master",
+        desc: "Post 3 honest casino reviews this week.",
+        progress: 2, target: 3, completed: false,
+        reward: 500, expiresIn: "4 days left" },
+      { id: "m4", type: "weekly", icon: "🎰",
+        title: "Slot Explorer",
+        desc: "Try 5 different slot games — variety pays.",
+        progress: 3, target: 5, completed: false,
+        reward: 750, expiresIn: "4 days left" },
+      { id: "m5", type: "event", icon: "🎉", featured: true,
+        title: "May Madness",
+        desc: "Earn 5,000 XP during May to unlock the Platinum tier early.",
+        progress: 2480, target: 5000, completed: false,
+        reward: 1500, expiresIn: "Ends May 31" },
+      { id: "m6", type: "daily", icon: "🔥",
+        title: "Streak Keeper",
+        desc: "Log in 7 days in a row. You're on a 17-day streak!",
+        progress: 7, target: 7, completed: true,
+        reward: 200, expiresIn: "Resets daily" }
+    ];
+  }
+};
+
+const STATE = { customer: null, missions: [], missionFilter: "all" };
+
+function renderHero() {
+  const c = STATE.customer;
+  document.getElementById("tier-badge").textContent = c.tier.icon;
+  document.getElementById("tier-name").textContent = c.tier.name + " Member";
+  document.getElementById("next-tier").textContent = c.nextTier.name;
+  document.getElementById("progress-current").textContent = c.xp.current.toLocaleString();
+  document.getElementById("progress-target").textContent = c.xp.target.toLocaleString();
+  document.getElementById("xp-needed").textContent = (c.xp.target - c.xp.current).toLocaleString();
+  document.getElementById("progress-fill").style.width = (c.xp.current / c.xp.target * 100) + "%";
+  document.getElementById("points-balance").textContent = c.points.balance.toLocaleString();
+}
+
+function renderMissions() {
+  const grid = document.getElementById("missions-grid");
+  const filter = STATE.missionFilter;
+  const visible = filter === "all" ? STATE.missions : STATE.missions.filter(m => m.type === filter);
+  document.getElementById("mission-count-all").textContent = "(" + STATE.missions.length + ")";
+
+  grid.innerHTML = visible.map(m => {
+    const pct = Math.min(100, (m.progress / m.target * 100));
+    const partnerPill = m.partner ? ' <span class="mission-pill partner">' + m.partner + '</span>' : '';
+    const cta = m.cta && !m.completed ? '<button class="mission-cta" data-mission="' + m.id + '">' + m.cta + '</button>' : '';
+    return ''
+      + '<div class="mission ' + (m.featured ? 'featured' : '') + '">'
+      +   '<div class="mission-head">'
+      +     '<div class="mission-icon">' + m.icon + '</div>'
+      +     '<div class="mission-info">'
+      +       '<h4 class="mission-title">' + m.title
+      +         ' <span class="mission-pill ' + m.type + '">' + m.type + '</span>'
+      +         partnerPill
+      +       '</h4>'
+      +       '<div class="mission-desc">' + m.desc + '</div>'
+      +     '</div>'
+      +   '</div>'
+      +   '<div class="mission-progress">'
+      +     '<div class="mission-progress-label">'
+      +       '<span>' + (m.completed ? 'Completed' : 'Progress') + '</span>'
+      +       '<span>' + m.progress.toLocaleString() + ' / ' + m.target.toLocaleString() + '</span>'
+      +     '</div>'
+      +     '<div class="mp-bar"><div class="mp-fill" style="width: ' + pct + '%"></div></div>'
+      +   '</div>'
+      +   '<div class="mission-footer">'
+      +     '<div class="mission-reward">Reward: <b>+' + m.reward.toLocaleString() + ' pts</b></div>'
+      +     '<div style="display: flex; align-items: center; gap: 10px;">'
+      +       '<div class="mission-time">' + m.expiresIn + '</div>'
+      +       cta
+      +     '</div>'
+      +   '</div>'
+      + '</div>';
+  }).join("");
+
+  grid.querySelectorAll("[data-mission]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const m = STATE.missions.find(x => x.id === btn.dataset.mission);
+      if (m) showToast("Opening " + (m.partner || "partner") + " offer in a new tab...");
+    });
+  });
+}
+
+function bindFilters() {
+  document.querySelectorAll("[data-mfilter]").forEach(chip => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll("[data-mfilter]").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      STATE.missionFilter = chip.dataset.mfilter;
+      renderMissions();
+    });
+  });
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  document.getElementById("toast-msg").textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2800);
+}
+
+async function boot() {
+  STATE.customer = await OptimoveLoyaltyAPI.getCustomer("cust_harry_k");
+  STATE.missions = await OptimoveLoyaltyAPI.getMissions("cust_harry_k");
+  renderHero();
+  renderMissions();
+  bindFilters();
+}
+boot();
+</script>
+</body>
+</html>
